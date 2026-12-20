@@ -181,7 +181,7 @@ class Page:
                 return f'<a class="chip" href="#{n}">{escape(self.prefix)}:{escape(n)}</a>'
             # a term of the namespace with no card on this page, such as another module's
             return f'<span class="chip ext" title="{escape(str(iri))}">{escape(self.prefix)}:{escape(n)}</span>'
-        return f'<span class="chip ext">{escape(str(iri))}</span>'
+        return self.short(iri)          # another vocabulary's term, by its CURIE, as the diagram names it
 
     def having(self, p, t):
         """The properties whose domain or range, p, is this class or a union with it: for

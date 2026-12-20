@@ -120,26 +120,6 @@ jobs:
       id-token: write
 ```
 
-To publish only when your own tests pass, give the tests a job of their own, and make `publish` wait for it with `needs:`.
-
-```yaml
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - run: ./run-tests.sh     # your own tests
-  publish:
-    needs: test
-    uses: kvistgaard/horoi/.github/workflows/publish.yml@main
-    with:
-      ontology: my-ontology.ttl
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-```
-
 For an ontology in several files, list them all under `ontology:`, separated by spaces, with the main file first. As with `horoi build`, a file is used only if its ontology is stated to be a part.
 
 For the folded style, add `diagram: folded` under `with:`.

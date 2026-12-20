@@ -734,6 +734,10 @@ class Faithful(unittest.TestCase):
         for term in ("Lot", "Batch"):
             self.assertIn(f'href="#{term}"', range_)
 
+    def test_a_card_names_a_class_from_another_vocabulary_by_the_diagrams_curie(self):
+        connects = row(card(Page(graph(path=EXAMPLE)).render(None, "example", per_class=False), "attributedTo"), "Connects")
+        self.assertIn('<span class="chip ext" title="http://xmlns.com/foaf/0.1/Agent">foaf:Agent</span>', connects)
+
     def test_a_class_counts_as_a_domain_or_range_only_if_every_statement_names_it(self):
         g = graph(SHOP)
         html = Page(g).render(None, "shop", per_class=False)
